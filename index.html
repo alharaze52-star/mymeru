@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>С днём рождения, Кроль 💌</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Nunito:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Soft pastel corner glows & floating background doodles -->
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="bg-blob blob-1"></span>
+    <span class="bg-blob blob-2"></span>
+    <span class="bg-blob blob-3"></span>
+    <span class="bg-blob blob-4"></span>
+  </div>
+
+  <div class="bg-doodles" aria-hidden="true">
+    <!-- Left-side doodles -->
+    <svg class="bg-doodle d-heart-1" viewBox="0 0 40 36" fill="none">
+      <path d="M20 32 C20 32 4 21.5 4 11.5 C4 6.8 7.6 3.5 12 3.5 C15 3.5 17.8 5.2 20 8 C22.2 5.2 25 3.5 28 3.5 C32.4 3.5 36 6.8 36 11.5 C36 21.5 20 32 20 32 Z" fill="#F9B4C6" stroke="#E589A3" stroke-width="2" />
+    </svg>
+    <svg class="bg-doodle d-star-1" viewBox="0 0 36 36" fill="none">
+      <path d="M18 2 Q18 18 34 18 Q18 18 18 34 Q18 18 2 18 Q18 18 18 2 Z" fill="#FFE082" stroke="#E8B84B" stroke-width="1.5" />
+    </svg>
+    <svg class="bg-doodle d-ribbon-1" viewBox="0 0 60 44" fill="none">
+      <path d="M6 34 C16 14 28 36 38 18 C44 8 52 14 54 22" stroke="#F48AA8" stroke-width="3" stroke-linecap="round" />
+    </svg>
+    <svg class="bg-doodle d-bow-1" viewBox="0 0 48 34" fill="none">
+      <path d="M24 17 C16 6 4 8 6 17 C8 25 18 24 24 17 Z" fill="#FAD2DF" stroke="#E589A3" stroke-width="2" />
+      <path d="M24 17 C32 6 44 8 42 17 C40 25 30 24 24 17 Z" fill="#FAD2DF" stroke="#E589A3" stroke-width="2" />
+      <circle cx="24" cy="17" r="4" fill="#F48AA8" />
+    </svg>
+    <svg class="bg-doodle d-note-1" viewBox="0 0 34 38" fill="none">
+      <path d="M14 28 V8 L28 5 V24" stroke="#B596F0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="10" cy="29" r="4.5" fill="#C9B1F6" />
+      <circle cx="24" cy="25" r="4.5" fill="#C9B1F6" />
+    </svg>
+
+    <!-- Right-side doodles -->
+    <svg class="bg-doodle d-heart-2" viewBox="0 0 40 36" fill="none">
+      <path d="M20 32 C20 32 4 21.5 4 11.5 C4 6.8 7.6 3.5 12 3.5 C15 3.5 17.8 5.2 20 8 C22.2 5.2 25 3.5 28 3.5 C32.4 3.5 36 6.8 36 11.5 C36 21.5 20 32 20 32 Z" fill="none" stroke="#F088A4" stroke-width="2.6" stroke-dasharray="4 3" />
+    </svg>
+    <svg class="bg-doodle d-star-2" viewBox="0 0 36 36" fill="none">
+      <path d="M18 2 Q18 18 34 18 Q18 18 18 34 Q18 18 2 18 Q18 18 18 2 Z" fill="#F8A5BE" />
+    </svg>
+    <svg class="bg-doodle d-ribbon-2" viewBox="0 0 60 44" fill="none">
+      <path d="M6 16 C18 34 28 8 40 24 C46 32 52 24 55 18" stroke="#9EDFB9" stroke-width="3" stroke-linecap="round" />
+    </svg>
+    <svg class="bg-doodle d-flower-1" viewBox="0 0 42 42" fill="none">
+      <circle cx="21" cy="11" r="6" fill="#FCE1E9" />
+      <circle cx="31" cy="21" r="6" fill="#FCE1E9" />
+      <circle cx="21" cy="31" r="6" fill="#FCE1E9" />
+      <circle cx="11" cy="21" r="6" fill="#FCE1E9" />
+      <circle cx="21" cy="21" r="5" fill="#FFE082" />
+    </svg>
+    <svg class="bg-doodle d-envelope-mini" viewBox="0 0 46 34" fill="none">
+      <rect x="3" y="4" width="40" height="26" rx="5" fill="#FFFFFF" stroke="#E598AD" stroke-width="2" />
+      <path d="M4 6 L23 19 L42 6" stroke="#E598AD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="23" cy="18" r="3" fill="#F06B87" />
+    </svg>
+    <svg class="bg-doodle d-star-3" viewBox="0 0 36 36" fill="none">
+      <path d="M18 2 Q18 18 34 18 Q18 18 18 34 Q18 18 2 18 Q18 18 18 2 Z" fill="#C9B1F6" />
+    </svg>
+    <svg class="bg-doodle d-heart-3" viewBox="0 0 40 36" fill="none">
+      <path d="M20 32 C20 32 4 21.5 4 11.5 C4 6.8 7.6 3.5 12 3.5 C15 3.5 17.8 5.2 20 8 C22.2 5.2 25 3.5 28 3.5 C32.4 3.5 36 6.8 36 11.5 C36 21.5 20 32 20 32 Z" fill="#FAD2DF" />
+    </svg>
+  </div>
+
+  <!-- Subtle background sparkles -->
+  <div class="bg-sparkles" aria-hidden="true" id="bg-sparkles"></div>
+
+  <!-- Top-left bunting garland -->
+  <svg class="bunting bunting-left" viewBox="0 0 280 120" fill="none" aria-hidden="true">
+    <path d="M-10 8 Q 110 72 265 4" stroke="#E598AD" stroke-width="2" fill="none" />
+    <polygon points="18,22 52,37 26,64" fill="#F8A5BE" />
+    <polygon points="62,40 98,50 74,80" fill="#FAD2DF" />
+    <polygon points="108,51 146,53 128,86" fill="#F48AA8" />
+    <polygon points="156,50 192,43 180,78" fill="#FDE0EA" />
+    <polygon points="202,38 236,24 230,60" fill="#F8A5BE" />
+  </svg>
+
+  <!-- Top-right bunting garland -->
+  <svg class="bunting bunting-right" viewBox="0 0 280 120" fill="none" aria-hidden="true">
+    <path d="M15 4 Q 170 72 290 8" stroke="#E598AD" stroke-width="2" fill="none" />
+    <polygon points="44,24 78,38 50,60" fill="#F8A5BE" />
+    <polygon points="88,43 124,50 100,78" fill="#FDE0EA" />
+    <polygon points="134,53 172,51 152,86" fill="#F48AA8" />
+    <polygon points="182,50 218,40 206,80" fill="#FAD2DF" />
+    <polygon points="228,37 262,22 254,64" fill="#F8A5BE" />
+  </svg>
+
+  <!-- Bottom layered pastel waves -->
+  <div class="bottom-waves" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path
+        d="M0,64 C180,10 340,108 540,60 C740,12 920,105 1120,56 C1280,18 1370,66 1440,48 L1440,120 L0,120 Z"
+        fill="#FCE1E9"
+        opacity="0.8"
+      />
+      <path
+        d="M0,82 C200,36 390,118 620,76 C850,34 1030,112 1240,70 C1340,50 1400,76 1440,68 L1440,120 L0,120 Z"
+        fill="#F8C8D8"
+        opacity="0.85"
+      />
+    </svg>
+  </div>
+
+  <main class="stage">
+    <!-- ==================== SCREEN 1: ENVELOPE ==================== -->
+    <section class="screen active" id="screen-envelope" aria-label="Конверт">
+      <p class="eyebrow">• ТЕБЕ ПОДАРОК •</p>
+      <img class="pt-sticker pt-envelope" src="stickers/pt_letter.png" alt="Пушин и Томи с письмом" />
+
+      <div class="envelope-wrap" id="envelope-btn" role="button" tabindex="0" aria-label="Открыть конверт">
+        <div class="envelope" id="envelope">
+          <div class="envelope-back"></div>
+
+          <!-- Inner peeking card -->
+          <div class="envelope-letter-peek">
+            <span>С днём рождения!</span>
+          </div>
+
+          <!-- Front pockets -->
+          <div class="envelope-pocket"></div>
+
+          <!-- Top flap -->
+          <div class="envelope-flap">
+            <div class="flap-label">ЛИЧНО В РУКИ <span class="flap-star">✦</span></div>
+          </div>
+
+          <!-- Wax seal -->
+          <div class="wax-seal" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="22" height="22">
+              <path
+                d="M20 4 L23.5 14.2 L34.2 14.5 L25.7 21 L28.8 31.3 L20 25.2 L11.2 31.3 L14.3 21 L5.8 14.5 L16.5 14.2 Z"
+                fill="#FFF8F5"
+              />
+            </svg>
+          </div>
+
+          <!-- Bottom-left recipient -->
+          <div class="envelope-recipient">
+            <span class="mono-label">ПОЛУЧАТЕЛЬ</span>
+            <span class="handwritten-name" id="recipient-name">Кроль</span>
+          </div>
+
+          <!-- Bottom-right stamp & postmark -->
+          <div class="envelope-postal">
+            <div class="postmark">
+              <span class="postmark-top">HAPPY B-DAY</span>
+              <span class="postmark-date">19.12.26</span>
+              <span class="postmark-bottom">★ ★ ★</span>
+            </div>
+            <div class="postage-stamp">
+              <svg viewBox="0 0 36 36" width="26" height="26" aria-hidden="true">
+                <path
+                  d="M18 30 C18 30 6 22.2 6 13.5 C6 9.4 9.2 6.5 13 6.5 C15.4 6.5 17.2 7.8 18 9.6 C18.8 7.8 20.6 6.5 23 6.5 C26.8 6.5 30 9.4 30 13.5 C30 22.2 18 30 18 30 Z"
+                  fill="#F06B87"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="envelope-hint">
+        <svg class="curly-arrow" viewBox="0 0 64 58" fill="none" aria-hidden="true">
+          <path
+            d="M34 52 C14 48 10 26 28 24 C40 23 42 35 31 36 C21 37 22 18 33 6"
+            stroke="#C9788E"
+            stroke-width="2"
+            stroke-dasharray="4 4"
+            stroke-linecap="round"
+          />
+          <path
+            d="M27 11 L33.5 5 L38 12"
+            stroke="#C9788E"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <p class="script-hint">— Нажми, чтобы открыть —</p>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: SURPRISE GAG ==================== -->
+    <section class="screen" id="screen-gag" aria-label="Готова к сюрпризу?">
+      <div class="doodle-box pt-doodle-wrap">
+        <img class="pt-sticker pt-shy" id="gag-sticker" src="stickers/pt_shy.png" alt="Пушин" />
+      </div>
+
+      <p class="script-subtitle" id="gag-subtitle">У меня для тебя кое-что есть</p>
+      <h1 class="main-heading" id="gag-heading">Кроль, сегодня твой день.<br />Готова к сюрпризу?</h1>
+
+      <div class="gag-buttons" id="gag-buttons">
+        <button class="btn btn-yes" id="btn-yes" type="button">ДААА</button>
+        <button class="btn btn-no" id="btn-no" type="button">НЕТ</button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: THREE GIFT BOXES HUB ==================== -->
+    <section class="screen" id="screen-hub" aria-label="Подарки">
+      <div class="pt-hub-wrap">
+        <img class="pt-sticker pt-couple" src="stickers/pt_couple.png" alt="Пушин и Томи" />
+      </div>
+
+      <h1 class="main-heading">Я знал, что ты скажешь да</h1>
+      <p class="script-subtitle">Открывай по очереди</p>
+
+      <div class="gifts-grid">
+        <!-- Gift 1: Green Box -->
+        <button class="gift-card" data-gift="photos" type="button" aria-label="Открыть первый подарок — фото">
+          <span class="gift-check" aria-hidden="true">✓</span>
+          <svg class="gift-svg" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+            <ellipse cx="70" cy="126" rx="44" ry="8" fill="#E9D6D2" opacity="0.65" />
+            <!-- box body -->
+            <rect x="28" y="60" width="84" height="62" rx="10" fill="#7ED6A4" stroke="#2F7D56" stroke-width="2.4" />
+            <rect x="61" y="60" width="18" height="62" fill="#FFF7E8" stroke="#2F7D56" stroke-width="2" />
+            <!-- lid -->
+            <rect x="22" y="42" width="96" height="22" rx="7" fill="#5FC78E" stroke="#2F7D56" stroke-width="2.4" />
+            <rect x="61" y="42" width="18" height="22" fill="#FFF7E8" stroke="#2F7D56" stroke-width="2" />
+            <!-- bow -->
+            <path d="M70 42 C56 22 36 26 42 38 C46 44 60 44 70 42 Z" fill="#FFF7E8" stroke="#2F7D56" stroke-width="2.2" />
+            <path d="M70 42 C84 22 104 26 98 38 C94 44 80 44 70 42 Z" fill="#FFF7E8" stroke="#2F7D56" stroke-width="2.2" />
+            <circle cx="70" cy="41" r="6" fill="#FFE28A" stroke="#2F7D56" stroke-width="2" />
+          </svg>
+          <span class="gift-label">Моменты</span>
+        </button>
+
+        <!-- Gift 2: Yellow/Gold Box -->
+        <button class="gift-card" data-gift="song" type="button" aria-label="Открыть второй подарок — песня">
+          <span class="gift-check" aria-hidden="true">✓</span>
+          <svg class="gift-svg" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+            <ellipse cx="70" cy="126" rx="44" ry="8" fill="#E9D6D2" opacity="0.65" />
+            <!-- box body -->
+            <rect x="28" y="60" width="84" height="62" rx="10" fill="#FFE082" stroke="#B68023" stroke-width="2.4" />
+            <rect x="61" y="60" width="18" height="62" fill="#F26B87" stroke="#B68023" stroke-width="2" />
+            <!-- lid -->
+            <rect x="22" y="42" width="96" height="22" rx="7" fill="#FFD15C" stroke="#B68023" stroke-width="2.4" />
+            <rect x="61" y="42" width="18" height="22" fill="#F26B87" stroke="#B68023" stroke-width="2" />
+            <!-- bow -->
+            <path d="M70 42 C56 22 36 26 42 38 C46 44 60 44 70 42 Z" fill="#F26B87" stroke="#B68023" stroke-width="2.2" />
+            <path d="M70 42 C84 22 104 26 98 38 C94 44 80 44 70 42 Z" fill="#F26B87" stroke="#B68023" stroke-width="2.2" />
+            <circle cx="70" cy="41" r="6" fill="#FFF7E8" stroke="#B68023" stroke-width="2" />
+          </svg>
+          <span class="gift-label">Наша песня</span>
+        </button>
+
+        <!-- Gift 3: Purple/Lavender Box -->
+        <button class="gift-card" data-gift="letter" type="button" aria-label="Открыть третий подарок — письмо">
+          <span class="gift-check" aria-hidden="true">✓</span>
+          <svg class="gift-svg" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+            <ellipse cx="70" cy="126" rx="44" ry="8" fill="#E9D6D2" opacity="0.65" />
+            <!-- box body -->
+            <rect x="28" y="60" width="84" height="62" rx="10" fill="#C9B1F6" stroke="#6B4FA0" stroke-width="2.4" />
+            <rect x="61" y="60" width="18" height="62" fill="#FFF7E8" stroke="#6B4FA0" stroke-width="2" />
+            <!-- lid -->
+            <rect x="22" y="42" width="96" height="22" rx="7" fill="#B596F0" stroke="#6B4FA0" stroke-width="2.4" />
+            <rect x="61" y="42" width="18" height="22" fill="#FFF7E8" stroke="#6B4FA0" stroke-width="2" />
+            <!-- bow -->
+            <path d="M70 42 C56 22 36 26 42 38 C46 44 60 44 70 42 Z" fill="#FFF7E8" stroke="#6B4FA0" stroke-width="2.2" />
+            <path d="M70 42 C84 22 104 26 98 38 C94 44 80 44 70 42 Z" fill="#FFF7E8" stroke="#6B4FA0" stroke-width="2.2" />
+            <circle cx="70" cy="41" r="6" fill="#F9A8C0" stroke="#6B4FA0" stroke-width="2" />
+          </svg>
+          <span class="gift-label">Письмо</span>
+        </button>
+      </div>
+
+      <div class="hub-footer">
+        <p class="hub-progress" id="hub-progress">Открыто 0 из 3 подарков</p>
+        <button class="btn btn-finale hidden" id="btn-to-finale" type="button">Загадать желание 🎂</button>
+        <button class="link-subtle" id="btn-skip-finale" type="button">Перейти к торту →</button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: GIFT 1 — PHOTO COLLAGE ==================== -->
+    <section class="screen screen-wide" id="screen-photos" aria-label="Фотоколлаж">
+      <div class="section-heading-with-sticker">
+        <h2 class="main-heading">Как это было</h2>
+        <img class="pt-sticker pt-nuzzle" src="stickers/pt_nuzzle.png" alt="Пушин и Томи" />
+      </div>
+
+      <div class="collage-layout">
+        <!-- Left Polaroids (3) -->
+        <div class="polaroid-col">
+          <figure class="polaroid tilt-left" data-full="photos/photo_01.jpg">
+            <img src="photos/photo_01.jpg" alt="Осеннее фото вместе" loading="lazy" />
+            <figcaption>осень с тобой ♥</figcaption>
+          </figure>
+          <figure class="polaroid tilt-right" data-full="photos/photo_02.jpg">
+            <img src="photos/photo_02.jpg" alt="Мы с котиками" loading="lazy" />
+            <figcaption>наша семья</figcaption>
+          </figure>
+          <figure class="polaroid tilt-left-sm" data-full="photos/photo_03.jpg">
+            <img src="photos/photo_03.jpg" alt="В кафе" loading="lazy" />
+            <figcaption>самая красивая</figcaption>
+          </figure>
+        </div>
+
+        <!-- Center Photobooth Strips (2 strips x 4 photos = 8) -->
+        <div class="photobooth-pair">
+          <div class="photobooth-strip strip-a">
+            <div class="strip-frame" data-full="photos/photo_04.jpg">
+              <img src="photos/photo_04.jpg" alt="Солнечное селфи" loading="lazy" />
+            </div>
+            <div class="strip-frame" data-full="photos/photo_05.jpg">
+              <img src="photos/photo_05.jpg" alt="Мы дома" loading="lazy" />
+            </div>
+            <div class="strip-frame" data-full="photos/photo_06.jpg">
+              <img src="photos/photo_06.jpg" alt="Пчёлка и подсолнух" loading="lazy" />
+            </div>
+            <div class="strip-frame" data-full="photos/photo_07.jpg">
+              <img src="photos/photo_07.jpg" alt="В обнимку" loading="lazy" />
+            </div>
+            <div class="strip-footer">КРОЛЬ • ♥</div>
+          </div>
+
+          <div class="photobooth-strip strip-b">
+            <div class="strip-frame" data-full="photos/photo_08.jpg">
+              <img src="photos/photo_08.jpg" alt="Портрет Меру" loading="lazy" />
+            </div>
+            <div class="strip-frame" data-full="photos/photo_09.jpg">
+              <img src="photos/photo_09.jpg" alt="На закате" loading="lazy" />
+            </div>
+            <div class="strip-frame" data-full="photos/photo_10.jpg">
+              <img src="photos/photo_10.jpg" alt="В лучах солнца" loading="lazy" />
+            </div>
+            <div class="strip-frame" data-full="photos/photo_11.jpg">
+              <img src="photos/photo_11.jpg" alt="Милый взгляд" loading="lazy" />
+            </div>
+            <div class="strip-footer">17 YEARS • ♥</div>
+          </div>
+        </div>
+
+        <!-- Right Polaroids (3) -->
+        <div class="polaroid-col">
+          <figure class="polaroid tilt-right" data-full="photos/photo_12.jpg">
+            <img src="photos/photo_12.jpg" alt="Закат на траве" loading="lazy" />
+            <figcaption>мой любимый момент</figcaption>
+          </figure>
+          <figure class="polaroid tilt-left" data-full="photos/photo_13.jpg">
+            <img src="photos/photo_13.jpg" alt="Прогулка по городу" loading="lazy" />
+            <figcaption>рядом с тобой</figcaption>
+          </figure>
+          <figure class="polaroid tilt-right-sm" data-full="photos/photo_14.jpg">
+            <img src="photos/photo_14.jpg" alt="В красном кимоно" loading="lazy" />
+            <figcaption>невероятная</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <button class="btn-back" data-back="hub" type="button">← Назад</button>
+    </section>
+
+    <!-- ==================== SCREEN 5: GIFT 2 — VINYL + AUDIO PLAYER ==================== -->
+    <section class="screen screen-wide" id="screen-song" aria-label="Любимая песня">
+      <h2 class="script-heading">Послушай нашу любимую песню</h2>
+      <img class="pt-sticker pt-cozy" src="stickers/pt_cozy.png" alt="Пушин и Томи под пледом" />
+
+      <audio id="song-audio" src="audio/propose.m4a" preload="metadata"></audio>
+
+      <div class="music-panel">
+        <!-- Left: Vinyl Record + Minimalist Controls -->
+        <div class="vinyl-module">
+          <div class="vinyl-stage">
+            <div class="vinyl-disc" id="vinyl-disc" aria-hidden="true">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-label">
+                <span>PROPOSE</span>
+                <small>natori</small>
+              </div>
+              <div class="vinyl-hole"></div>
+            </div>
+
+            <div class="player-card">
+              <div class="player-badge">NOW PLAYING</div>
+              <div class="player-title">Для тебя, Кроль ♥</div>
+              <div class="player-controls">
+                <button class="ctrl-btn" id="btn-replay" type="button" title="Сначала" aria-label="Сначала">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                    <path d="M3 3v5h5" />
+                  </svg>
+                </button>
+                <button class="ctrl-btn ctrl-play" id="btn-play" type="button" title="Воспроизвести / Пауза" aria-label="Воспроизвести">
+                  <svg id="icon-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                  <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                    <rect x="6" y="5" width="4" height="14" rx="1" />
+                    <rect x="14" y="5" width="4" height="14" rx="1" />
+                  </svg>
+                </button>
+                <button class="ctrl-btn ctrl-heart" id="btn-heart" type="button" title="Нравится" aria-label="Нравится">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                    <path d="M12 21s-7.5-4.7-9.5-9C1 8.5 3.4 5 7 5c2 0 3.6 1.1 5 2.8C13.4 6.1 15 5 17 5c3.6 0 6 3.5 4.5 7-2 4.3-9.5 9-9.5 9z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Cozy Track Card with Progress Bar -->
+        <div class="track-module">
+          <div class="track-card">
+            <div class="track-header">
+              <img class="track-cover" src="photos/photo_12.jpg" alt="Обложка" />
+              <div class="track-meta">
+                <div class="track-name">Propose (プロポーズ)</div>
+                <div class="track-artist">natori (なとり)</div>
+                <div class="eq-bars" id="eq-bars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="track-progress-wrap">
+              <input
+                type="range"
+                id="audio-seek"
+                class="audio-seek"
+                min="0"
+                max="100"
+                value="0"
+                step="0.1"
+                aria-label="Прогресс трека"
+              />
+              <div class="track-times">
+                <span id="time-current">0:00</span>
+                <span id="time-duration">2:57</span>
+              </div>
+            </div>
+          </div>
+
+          <a
+            class="yt-fallback-link"
+            href="https://youtu.be/VDdLF1YubI0?si=6JTWz7r0pSiCId9a"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Открыть клип на YouTube ↗
+          </a>
+        </div>
+      </div>
+
+      <button class="btn-back" data-back="hub" type="button">← Назад</button>
+    </section>
+
+    <!-- ==================== SCREEN 6: GIFT 3 — BIRTHDAY LETTER ==================== -->
+    <section class="screen" id="screen-letter" aria-label="Письмо">
+      <article class="letter-paper">
+        <div class="letter-salutation">Пивет, моя дорогая Меру,</div>
+        <div class="letter-ornament" aria-hidden="true">✦</div>
+
+        <div class="letter-body">
+          <p>
+            Поздравляю тебя с твоими 17 годиками! К сожалению, в этот день рождения я не рядом с тобой, но это не отменяет факта, что ты не останешься без сюрпризов в 00:00!
+          </p>
+          <p>
+            Я тебя очень сильно люблю, один из сюрпризов — эта открытка! Я тебя очень сильно люблю, моя девочка.
+          </p>
+          <p>
+            Я рад, что встречаю уже второй твой день рождения, и хочу встретить таких ещё сотню! Я рад каждому моменту с тобой, моя девочка, спасибо, что ты есть в моей жизни!
+          </p>
+        </div>
+
+        <div class="letter-footer-row">
+          <img class="pt-sticker pt-happy" src="stickers/pt_happy.png" alt="Пушин с сердечком" />
+          <div class="letter-signoff">
+            <span>С любовью,</span>
+            <svg class="signoff-heart" viewBox="0 0 32 28" width="22" height="20" aria-hidden="true">
+              <path
+                d="M16 25 C16 25 4 17.5 4 9.8 C4 6.2 6.8 3.5 10.2 3.5 C12.5 3.5 14.6 4.9 16 6.8 C17.4 4.9 19.5 3.5 21.8 3.5 C25.2 3.5 28 6.2 28 9.8 C28 17.5 16 25 16 25 Z"
+                fill="none"
+                stroke="#D95776"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <button class="btn-back" data-back="hub" type="button">← Назад</button>
+    </section>
+
+    <!-- ==================== SCREEN 7: FINALE — CAKE & CANDLES ==================== -->
+    <section class="screen screen-wide" id="screen-finale" aria-label="Торт и желание">
+      <div class="finale-scene">
+        <!-- Left Heart Balloons -->
+        <svg class="balloons balloons-left" viewBox="0 0 150 260" fill="none" aria-hidden="true">
+          <path d="M50 112 Q42 175 68 250" stroke="#C996A6" stroke-width="1.8" />
+          <path d="M98 92 Q105 165 76 250" stroke="#C996A6" stroke-width="1.8" />
+          <path d="M32 155 Q46 205 64 250" stroke="#C996A6" stroke-width="1.8" />
+          <!-- lavender heart -->
+          <path d="M50 112 C50 112 20 92 20 72 C20 60 29 52 40 52 C45 52 48 55 50 59 C52 55 55 52 60 52 C71 52 80 60 80 72 C80 92 50 112 50 112 Z" fill="#C7AEF4" />
+          <path d="M31 66 C31 61 35 58 39 59" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.7" />
+          <!-- pink heart -->
+          <path d="M98 92 C98 92 66 70 66 48 C66 35 76 26 88 26 C93 26 96 29 98 34 C100 29 103 26 108 26 C120 26 130 35 130 48 C130 70 98 92 98 92 Z" fill="#F995B2" />
+          <path d="M78 42 C78 36 83 33 87 34" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.75" />
+          <!-- coral-red heart -->
+          <path d="M34 156 C34 156 10 140 10 124 C10 115 17 108 26 108 C30 108 32 110 34 114 C36 110 38 108 42 108 C51 108 58 115 58 124 C58 140 34 156 34 156 Z" fill="#EE6374" />
+          <path d="M19 120 C19 116 22 114 25 114" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+        </svg>
+
+        <!-- Center Two-Tier Birthday Cake -->
+        <div class="cake-wrap" id="cake-wrap">
+          <svg class="cake-svg" viewBox="0 0 320 290" fill="none" aria-hidden="true">
+            <!-- festive confetti streamers -->
+            <path d="M40 65 Q52 48 64 60" stroke="#F48AA8" stroke-width="3" stroke-linecap="round" />
+            <path d="M262 52 Q278 66 266 80" stroke="#F7C948" stroke-width="3" stroke-linecap="round" />
+            <circle cx="58" cy="112" r="4.5" fill="#7ED6A4" />
+            <circle cx="268" cy="118" r="5" fill="#C9B1F6" />
+            <circle cx="96" cy="40" r="3.5" fill="#F9A8C0" />
+            <circle cx="228" cy="36" r="4" fill="#EE6374" />
+
+            <!-- Cake Plate -->
+            <ellipse cx="160" cy="252" rx="116" ry="18" fill="#F3E5E0" />
+            <ellipse cx="160" cy="247" rx="108" ry="14" fill="#FFFFFF" stroke="#E8D6D0" stroke-width="2" />
+
+            <!-- Bottom Tier (Golden/Vanilla) -->
+            <rect x="68" y="176" width="184" height="72" rx="14" fill="#F9D584" stroke="#C89342" stroke-width="2.5" />
+            <!-- bottom icing drips -->
+            <path d="M68 188 C68 178 76 176 88 176 L232 176 C244 176 252 178 252 188 L252 196 C242 204 234 192 224 198 C214 205 204 190 192 198 C180 206 170 192 160 198 C150 205 140 190 128 198 C116 206 106 192 96 198 C86 204 76 196 68 196 Z" fill="#FFFDF8" />
+            <!-- bottom sprinkles -->
+            <rect x="96" y="216" width="10" height="4" rx="2" transform="rotate(-20 96 216)" fill="#F06B87" />
+            <rect x="136" y="226" width="10" height="4" rx="2" transform="rotate(18 136 226)" fill="#7ED6A4" />
+            <rect x="178" y="218" width="10" height="4" rx="2" transform="rotate(-14 178 218)" fill="#C9B1F6" />
+            <rect x="218" y="224" width="10" height="4" rx="2" transform="rotate(25 218 224)" fill="#F06B87" />
+
+            <!-- Top Tier (Pastel Pink) -->
+            <rect x="98" y="114" width="124" height="64" rx="12" fill="#F9A8C0" stroke="#C96A85" stroke-width="2.5" />
+            <!-- top white frosting drips -->
+            <path d="M98 124 C98 116 105 114 114 114 L206 114 C215 114 222 116 222 124 L222 134 C214 142 206 130 198 138 C190 146 180 130 170 138 C160 145 150 130 140 138 C130 146 120 132 112 138 C104 143 98 136 98 134 Z" fill="#FFFFFF" />
+            <!-- tiny pink pearls -->
+            <circle cx="118" cy="156" r="4" fill="#FFFDF8" />
+            <circle cx="146" cy="160" r="4" fill="#FFE082" />
+            <circle cx="174" cy="160" r="4" fill="#FFFDF8" />
+            <circle cx="202" cy="156" r="4" fill="#FFE082" />
+
+            <!-- 3 Candles -->
+            <g class="candle">
+              <rect x="122" y="74" width="12" height="42" rx="4" fill="#FFF7E8" stroke="#C96A85" stroke-width="2" />
+              <path d="M122 86 L134 80 M122 98 L134 92 M122 110 L134 104" stroke="#F48AA8" stroke-width="2.2" />
+              <line x1="128" y1="68" x2="128" y2="74" stroke="#4A3F42" stroke-width="2" stroke-linecap="round" />
+              <g class="flame-group">
+                <path class="flame-outer" d="M128 44 C135 54 136 64 128 68 C120 64 121 54 128 44 Z" fill="#FF9E3D" />
+                <path class="flame-inner" d="M128 52 C132 58 132 64 128 66 C124 64 124 58 128 52 Z" fill="#FFF2A6" />
+              </g>
+              <g class="smoke-group">
+                <path class="smoke-wisp" d="M128 64 Q122 52 130 42 Q136 32 127 22" stroke="#B4AEB0" stroke-width="2.6" stroke-linecap="round" fill="none" />
+              </g>
+            </g>
+
+            <g class="candle">
+              <rect x="154" y="66" width="12" height="50" rx="4" fill="#FFF7E8" stroke="#6B4FA0" stroke-width="2" />
+              <path d="M154 78 L166 72 M154 90 L166 84 M154 102 L166 96" stroke="#B596F0" stroke-width="2.2" />
+              <line x1="160" y1="60" x2="160" y2="66" stroke="#4A3F42" stroke-width="2" stroke-linecap="round" />
+              <g class="flame-group">
+                <path class="flame-outer" d="M160 36 C167 46 168 56 160 60 C152 56 153 46 160 36 Z" fill="#FF9E3D" />
+                <path class="flame-inner" d="M160 44 C164 50 164 56 160 58 C156 56 156 50 160 44 Z" fill="#FFF2A6" />
+              </g>
+              <g class="smoke-group">
+                <path class="smoke-wisp" d="M160 56 Q167 44 158 34 Q152 24 162 14" stroke="#B4AEB0" stroke-width="2.6" stroke-linecap="round" fill="none" />
+              </g>
+            </g>
+
+            <g class="candle">
+              <rect x="186" y="74" width="12" height="42" rx="4" fill="#FFF7E8" stroke="#2F7D56" stroke-width="2" />
+              <path d="M186 86 L198 80 M186 98 L198 92 M186 110 L198 104" stroke="#7ED6A4" stroke-width="2.2" />
+              <line x1="192" y1="68" x2="192" y2="74" stroke="#4A3F42" stroke-width="2" stroke-linecap="round" />
+              <g class="flame-group">
+                <path class="flame-outer" d="M192 44 C199 54 200 64 192 68 C184 64 185 54 192 44 Z" fill="#FF9E3D" />
+                <path class="flame-inner" d="M192 52 C196 58 196 64 192 66 C188 64 188 58 192 52 Z" fill="#FFF2A6" />
+              </g>
+              <g class="smoke-group">
+                <path class="smoke-wisp" d="M192 64 Q186 52 194 42 Q200 32 190 22" stroke="#B4AEB0" stroke-width="2.6" stroke-linecap="round" fill="none" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Right Heart Balloons -->
+        <svg class="balloons balloons-right" viewBox="0 0 150 260" fill="none" aria-hidden="true">
+          <path d="M100 112 Q108 175 82 250" stroke="#C996A6" stroke-width="1.8" />
+          <path d="M52 92 Q45 165 74 250" stroke="#C996A6" stroke-width="1.8" />
+          <path d="M118 155 Q104 205 86 250" stroke="#C996A6" stroke-width="1.8" />
+          <!-- pink heart -->
+          <path d="M52 92 C52 92 20 70 20 48 C20 35 30 26 42 26 C47 26 50 29 52 34 C54 29 57 26 62 26 C74 26 84 35 84 48 C84 70 52 92 52 92 Z" fill="#EE6374" />
+          <path d="M32 42 C32 36 37 33 41 34" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.75" />
+          <!-- lavender heart -->
+          <path d="M100 112 C100 112 70 92 70 72 C70 60 79 52 90 52 C95 52 98 55 100 59 C102 55 105 52 110 52 C121 52 130 60 130 72 C130 92 100 112 100 112 Z" fill="#F995B2" />
+          <path d="M81 66 C81 61 85 58 89 59" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.7" />
+          <!-- purple heart -->
+          <path d="M116 156 C116 156 92 140 92 124 C92 115 99 108 108 108 C112 108 114 110 116 114 C118 110 120 108 124 108 C133 108 140 115 140 124 C140 140 116 156 116 156 Z" fill="#C7AEF4" />
+          <path d="M101 120 C101 116 104 114 107 114" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+        </svg>
+      </div>
+
+      <h1 class="main-heading" id="finale-heading">Теперь нужно загадать желание</h1>
+      <p class="script-subtitle" id="finale-subtitle">Задумай самое главное и задувай свечи</p>
+
+      <div class="finale-actions">
+        <button class="btn btn-blow" id="btn-blow" type="button">Задуть свечи</button>
+        <div class="finale-post-actions hidden" id="finale-post-actions">
+          <button class="btn-back" data-back="hub" type="button">← К подаркам</button>
+          <button class="btn-back" id="btn-restart" type="button">Открыть сначала 💌</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox modal for viewing any photo full size -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Закрыть">×</button>
+    <img id="lightbox-img" src="" alt="Фото" />
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
